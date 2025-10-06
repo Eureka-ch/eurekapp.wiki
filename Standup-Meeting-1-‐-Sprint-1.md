@@ -1,10 +1,8 @@
 # Meeting Notes
 
-## 1. Data Privacy and Autonomy  
+## 1. EPFL Did not want to give us access to Moodle API
 
-We talked about the importance of **data privacy** and how we collect and use **user input** in our tools.  
-The main goal is to keep full control of our data and avoid depending on outside platforms.  
-Because of this, we want to build a system that is **independent**, safe, and easy to manage on our own.  
+For security reasons, we can't have access to Moodle API so we have to thing on alternatives.
 
 ---
 
