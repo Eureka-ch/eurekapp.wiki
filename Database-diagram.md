@@ -43,6 +43,7 @@ erDiagram
     string projectId FK
     array assignedUserIds
     timestamp dueDate
+    timestamp assignedDate
   }
 
   MEETINGS {
@@ -53,6 +54,7 @@ erDiagram
     string status
     map participants
     array attachmentUrls
+    array imageUris
   }
 
   CHAT_CHANNELS {
