@@ -1,3 +1,4 @@
+```mermaid
 erDiagram
     USERS {
       string uid PK
@@ -33,8 +34,7 @@ erDiagram
     MEETINGS {
       string meetingID PK
       string projectId FK
-      string contextId FK
-      string contextType "PROJECT | TASK"
+      string taskId FK "nullable, to be used when meeting concerns a task"
       string title
       string status
       map participants
@@ -74,5 +74,7 @@ erDiagram
     USERS }o--o{ TASKS : "assigned to"
     USERS }o--o{ MEETINGS : "participates in"
 
+    MEETINGS }o--o| TASKS : "can be about
+  (taskId)"
     MESSAGES }o--o{ TASKS : "can reference"
-    TASKS }o..o{ MEETINGS : "can be discussed in"
+```
