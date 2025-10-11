@@ -1,94 +1,78 @@
-```mermaid
 erDiagram
-  USERS {
-    string uid PK
-    string displayName
-    string email
-    string photoUrl
-    timestamp lastActive
-  }
+    USERS {
+      string uid PK
+      string displayName
+      string email
+      string photoUrl
+      timestamp lastActive
+    }
 
-  WORKSPACES {
-    string workspaceID PK
-    string name
-    boolean isPersonal
-    map members
-  }
+    PROJECTS {
+      string projectId PK
+      string name
+      string description
+      string status
+      map members
+    }
 
-  GROUPS {
-    string groupID PK
-    string workspaceId FK
-    string name
-    map members
-  }
+    CHAT_CHANNELS {
+      string channelID PK
+      string projectId FK
+      string name
+    }
 
-  PROJECTS {
-    string projectID PK
-    string groupId FK
-    string name
-    string description
-    string status
-  }
+    MESSAGES {
+      string messageID PK
+      string channelId FK
+      string text
+      string senderId FK
+      timestamp createdAt
+      array references
+    }
 
-  TASK_TEMPLATES {
-    string templateID PK
-    string title
-    string description
-    map definedFields
-  }
+    MEETINGS {
+      string meetingID PK
+      string projectId FK
+      string contextId FK
+      string contextType "PROJECT | TASK"
+      string title
+      string status
+      map participants
+      array attachmentUrls
+      array imageUris
+    }
 
-  TASKS {
-    string taskID PK
-    string templateId FK
-    string projectId FK
-    array assignedUserIds
-    timestamp dueDate
-    timestamp assignedDate
-  }
+    TASK_TEMPLATES {
+      string templateID PK
+      string projectId FK
+      string title
+      string description
+      map definedFields
+    }
 
-  MEETINGS {
-    string meetingID PK
-    string contextId FK
-    string contextType "WORKSPACE | GROUP | PROJECT | TASK"
-    string title
-    string status
-    map participants
-    array attachmentUrls
-    array imageUris
-  }
+    TASKS {
+      string taskID PK
+      string projectId FK
+      string templateId FK
+      array assignedUserIds
+      timestamp dueDate
+      timestamp assignedDate
+    }
 
-  CHAT_CHANNELS {
-    string channelID PK
-    string name
-    string contextId FK
-    string contextType "WORKSPACE | GROUP | PROJECT"
-  }
+    USERS }o--o{ PROJECTS : "is member of"
 
-  MESSAGES {
-    string messageID PK
-    string text
-    string senderId FK
-    timestamp createdAt
-    array references
-  }
+    PROJECTS ||--|{ CHAT_CHANNELS : "hosts"
+    PROJECTS ||--|{ MEETINGS : "hosts"
+    PROJECTS ||--|{ TASK_TEMPLATES : "defines"
+    PROJECTS ||--|{ TASKS : "contains"
 
-  USERS }o--o{ WORKSPACES : "is member of"
-  USERS }o--o{ GROUPS : "is member of"
+    CHAT_CHANNELS ||--|{ MESSAGES : "contains"
+    
+    TASK_TEMPLATES ||--o{ TASKS : "is template for"
 
-  WORKSPACES ||--|{ GROUPS : "contains"
-  WORKSPACES ||--|{ CHAT_CHANNELS : "hosts"
-  WORKSPACES ||--|{ TASK_TEMPLATES : "defines"
+    USERS }o--o{ MESSAGES : "sends"
+    USERS }o--o{ TASKS : "assigned to"
+    USERS }o--o{ MEETINGS : "participates in"
 
-  GROUPS ||--|{ PROJECTS : "has"
-  GROUPS ||--|{ CHAT_CHANNELS : "hosts"
-  GROUPS ||--|{ TASK_TEMPLATES : "defines"
-
-  PROJECTS ||--|{ TASKS : "contains instances of"
-  PROJECTS ||--|{ CHAT_CHANNELS : "hosts"
-  PROJECTS ||--|{ TASK_TEMPLATES : "defines"
-
-  TASK_TEMPLATES ||--o{ TASKS : "is the template for"
-
-  MESSAGES }o--o{ TASKS : "can reference"
-  TASKS }o..o{ MEETINGS : "can be discussed in"
-```
+    MESSAGES }o--o{ TASKS : "can reference"
+    TASKS }o..o{ MEETINGS : "can be discussed in"
