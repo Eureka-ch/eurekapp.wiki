@@ -46,7 +46,7 @@ Add a body only when necessary to explain reasoning or impact.
 
 - PR titles should clearly describe the change, e.g. “Add user authentication module”.
 - PR descriptions should include: context & implementation summary, potentially future bugs or risks.
-- All PRs must pass automated checks and have at least one review before merging.
+- All PRs must pass automatic checks and, in principle, undergo two reviews before merging; in exceptional cases, one review is sufficient.
 - PRs must pass all CI checks. If a bug in sonar is found, consult the team.
 - PRs should address the associated issue nothing more, nothing less.
 - The SM ensures that developers review the PRs they've been assigned in a timely fashion, to not block other teammates.
