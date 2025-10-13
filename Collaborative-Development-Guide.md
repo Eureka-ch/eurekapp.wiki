@@ -14,7 +14,7 @@
 ## Naming Rules
 
 All branch names must:
-- Follow the format: <type>/<desc>
+- Follow the format: `<type>/<desc>`
 - Be lowercase and use hyphens (-) as separators (no underscores, spaces, or camelCase)
 - Be concise (≤ 50 characters after the prefix)
 - Avoid personal names or ticket numbers in the branch name
@@ -31,7 +31,7 @@ All branch names must:
 
 Follow Conventional Commits to ensure clarity and automation in changelogs.
 
-Format: <type>(scope)?: <summary>
+Format: `<type>(scope)?: <summary>`
 
 Types include: feat, fix, docs, style, refactor, perf, test, chore, ci, revert.
 Keep the summary under 72 characters, in the present tense, and without a period.
@@ -88,10 +88,10 @@ Add a body only when necessary to explain reasoning or impact.
 **Quick Template**
 
 **Branch:**
-<type>/<short-desc>
+`<type>/<short-desc>`
 
 **Commit:**
-<type>(scope)?: <summary>
+`<type>(scope)?: <summary>`
 (Optional body)
 
 **PR Title:**
