@@ -1,80 +1,96 @@
 ```mermaid
-erDiagram
-    USERS {
-      string uid PK
-      string displayName
-      string email
-      string photoUrl
-      timestamp lastActive
-    }
+ erDiagram
+      USERS {
+        string uid PK
+        string displayName
+        string email
+        string photoUrl
+        timestamp lastActive
+      }
 
-    PROJECTS {
-      string projectId PK
-      string name
-      string description
-      string status
-      map members
-    }
+      PROJECTS {
+        string projectId PK
+        string name
+        string description
+        string status
+        string createdBy FK
+      }
 
-    CHAT_CHANNELS {
-      string channelID PK
-      string projectId FK
-      string name
-    }
+      MEMBERS {
+        string userId PK,FK
+        string role
+      }
 
-    MESSAGES {
-      string messageID PK
-      string channelId FK
-      string text
-      string senderId FK
-      timestamp createdAt
-      array references
-    }
+      CHAT_CHANNELS {
+        string channelID PK
+        string projectId FK
+        string name
+        string createdBy FK
+      }
 
-    MEETINGS {
-      string meetingID PK
-      string projectId FK
-      string taskId FK "nullable, to be used when meeting concerns a task"
-      string title
-      string status
-      map participants
-      array attachmentUrls
-      array imageUris
-    }
+      MESSAGES {
+        string messageID PK
+        string text
+        string senderId FK
+        timestamp createdAt
+        array references
+      }
 
-    TASK_TEMPLATES {
-      string templateID PK
-      string projectId FK
-      string title
-      string description
-      map definedFields
-    }
+      MEETINGS {
+        string meetingID PK
+        string projectId FK
+        string taskId FK "nullable"
+        string title
+        string status
+        array attachmentUrls
+        string createdBy FK
+      }
 
-    TASKS {
-      string taskID PK
-      string projectId FK
-      string templateId FK
-      array assignedUserIds
-      timestamp dueDate
-      timestamp assignedDate
-    }
+      PARTICIPANTS {
+        string userId PK,FK
+        string role
+      }
 
-    USERS }o--o{ PROJECTS : "is member of"
+      TASK_TEMPLATES {
+        string templateID PK
+        string projectId FK
+        string title
+        string description
+        map definedFields
+        string createdBy FK
+      }
 
-    PROJECTS ||--|{ CHAT_CHANNELS : "hosts"
-    PROJECTS ||--|{ MEETINGS : "hosts"
-    PROJECTS ||--|{ TASK_TEMPLATES : "defines"
-    PROJECTS ||--|{ TASKS : "contains"
+      TASKS {
+        string taskID PK
+        string templateId FK
+        string projectId FK
+        array assignedUserIds
+        timestamp dueDate
+        string createdBy FK
+      }
 
-    CHAT_CHANNELS ||--|{ MESSAGES : "contains"
-    
-    TASK_TEMPLATES ||--o{ TASKS : "is template for"
+      USERS ||--o{ PROJECTS : "creates"
+      USERS ||--o{ CHAT_CHANNELS : "creates"
+      USERS ||--o{ MESSAGES : "sends"
+      USERS ||--o{ TASK_TEMPLATES : "creates"
+      USERS ||--o{ TASKS : "creates"
+      USERS ||--o{ MEETINGS : "creates"
 
-    USERS }o--o{ MESSAGES : "sends"
-    USERS }o--o{ TASKS : "assigned to"
-    USERS }o--o{ MEETINGS : "participates in"
+      PROJECTS ||--|{ MEMBERS : "has (subcollection)"
+      USERS ||--o{ MEMBERS : "is member via"
 
-    MEETINGS }o--o| TASKS : "can be about
-  (taskId)"
-    MESSAGES }o--o{ TASKS : "can reference"
+      PROJECTS ||--|{ CHAT_CHANNELS : "has (subcollection)"
+      CHAT_CHANNELS ||--|{ MESSAGES : "has (subcollection)"
+
+      PROJECTS ||--|{ MEETINGS : "has (subcollection)"
+      MEETINGS ||--|{ PARTICIPANTS : "has (subcollection)"
+      USERS ||--o{ PARTICIPANTS : "participates via"
+
+      PROJECTS ||--|{ TASK_TEMPLATES : "has (subcollection)"
+      PROJECTS ||--|{ TASKS : "has (subcollection)"
+
+      TASK_TEMPLATES ||--o{ TASKS : "is template for"
+      MEETINGS }o--o| TASKS : "can reference (taskId)"
+      MESSAGES }o--o{ TASKS : "can reference (references array)"
+      USERS }o--o{ TASKS : "assigned to (assignedUserIds array)"
 ```
