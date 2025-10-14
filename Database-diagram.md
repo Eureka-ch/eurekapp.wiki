@@ -1,72 +1,86 @@
+# 1. Firestore Database Schema
+
+
 ```mermaid
  erDiagram
       USERS {
-        string uid PK
-        string displayName
-        string email
-        string photoUrl
-        timestamp lastActive
+          string uid PK
+          string displayName
+          string email
+          string photoUrl
+          timestamp lastActive
       }
 
       PROJECTS {
-        string projectId PK
-        string name
-        string description
-        string status
-        string createdBy FK
+          string projectId PK
+          string name
+          string description
+          string status "enum: OPEN, CLOSED, ARCHIVED"
+          string createdBy FK
+          array memberIds "list of user IDs"
+          timestamp createdAt
       }
 
       MEMBERS {
-        string userId PK,FK
-        string role
+          string userId PK,FK
+          string role "enum: OWNER, ADMIN, MEMBER"
       }
 
       CHAT_CHANNELS {
-        string channelID PK
-        string projectId FK
-        string name
-        string createdBy FK
+          string channelId PK
+          string name
+          string description
+          string createdBy FK
+          timestamp createdAt
       }
 
       MESSAGES {
-        string messageID PK
-        string text
-        string senderId FK
-        timestamp createdAt
-        array references
+          string messageId PK
+          string text
+          string senderId FK
+          timestamp createdAt
+          array references "array of document references"
       }
 
       MEETINGS {
-        string meetingID PK
-        string projectId FK
-        string taskId FK "nullable"
-        string title
-        string status
-        array attachmentUrls
-        string createdBy FK
+          string meetingId PK
+          string title
+          string description
+          string status "enum: SCHEDULED, IN_PROGRESS, COMPLETED, CANCELLED"
+          timestamp scheduledAt
+          timestamp startedAt
+          timestamp endedAt
+          string taskId FK "nullable - optional task reference"
+          array attachmentUrls
+          string createdBy FK
+          timestamp createdAt
       }
 
       PARTICIPANTS {
-        string userId PK,FK
-        string role
+          string userId PK,FK
+          string role "enum: HOST, PARTICIPANT"
       }
 
       TASK_TEMPLATES {
-        string templateID PK
-        string projectId FK
-        string title
-        string description
-        map definedFields
-        string createdBy FK
+          string templateId PK
+          string title
+          string description
+          map definedFields "custom field definitions"
+          string createdBy FK
+          timestamp createdAt
       }
 
       TASKS {
-        string taskID PK
-        string templateId FK
-        string projectId FK
-        array assignedUserIds
-        timestamp dueDate
-        string createdBy FK
+          string taskId PK
+          string templateId FK "nullable"
+          string title
+          string description
+          string status "enum: TODO, IN_PROGRESS, DONE, CANCELLED"
+          array assignedUserIds
+          timestamp dueDate
+          map customFields "values for template fields"
+          string createdBy FK
+          timestamp createdAt
       }
 
       USERS ||--o{ PROJECTS : "creates"
@@ -93,4 +107,37 @@
       MEETINGS }o--o| TASKS : "can reference (taskId)"
       MESSAGES }o--o{ TASKS : "can reference (references array)"
       USERS }o--o{ TASKS : "assigned to (assignedUserIds array)"
+```
+
+# 2. Firebase Storage Structure
+
+```mermaid
+graph TB
+      ROOT[Firebase Storage Root]
+
+      ROOT --> USERS_DIR[users/]
+      ROOT --> PROJECTS_DIR[projects/]
+
+      USERS_DIR --> USER_ID["userId/"]
+      USER_ID --> USER_FILES["filename<br/>Personal files<br/>e.g., profile photos, documents"]
+
+      PROJECTS_DIR --> PROJECT_ID["projectId/"]
+
+      PROJECT_ID --> PROJECT_FILES["filename<br/>Project-level files<br/>e.g., project documentation"]
+      PROJECT_ID --> TASKS_DIR[tasks/]
+      PROJECT_ID --> MEETINGS_DIR[meetings/]
+
+      TASKS_DIR --> TASK_ID["taskId/"]
+      TASK_ID --> TASK_FILES["filename<br/>Task attachments<br/>e.g., requirements, designs"]
+
+      MEETINGS_DIR --> MEETING_ID["meetingId/"]
+      MEETING_ID --> MEETING_FILES["filename<br/>Meeting attachments<br/>e.g., slides, recordings"]
+
+      style ROOT fill:#e1f5ff
+      style USERS_DIR fill:#fff4e6
+      style PROJECTS_DIR fill:#fff4e6
+      style USER_FILES fill:#d4edda
+      style PROJECT_FILES fill:#d4edda
+      style TASK_FILES fill:#d4edda
+      style MEETING_FILES fill:#d4edda
 ```
