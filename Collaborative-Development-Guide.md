@@ -50,6 +50,7 @@ Add a body only when necessary to explain reasoning or impact.
 - PRs must pass all CI checks. If a bug in sonar is found, consult the team.
 - PRs should address the associated issue nothing more, nothing less.
 - The SM ensures that developers review the PRs they've been assigned in a timely fashion, to not block other teammates.
+- Any pull request that implements a large/important change set should be merged using the rebase strategy.
 
 ## Code Review
 
