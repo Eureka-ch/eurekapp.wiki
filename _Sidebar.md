@@ -2,6 +2,7 @@
 - #### [Home](https://github.com/Eureka-ch/eurekapp/wiki)
 - #### [Process definition Communication Protocol in case of merge conflicts](https://github.com/Eureka-ch/eurekapp/wiki/Process-definition---Communication-Protocol-in-case-of-merge-conflicts)
 - #### [Collaborative development guidelines](https://github.com/Eureka-ch/eurekapp/wiki/Collaborative-Development-Guide)
+- #### [PR review time](https://github.com/Eureka-ch/eurekapp/wiki/PR-review-time)
 
 ## Meeting notes
 - #### [Sprint 1 preparation](https://github.com/Eureka-ch/eurekapp/wiki/Sprint-1-preparation-meeting-notes)
