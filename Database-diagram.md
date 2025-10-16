@@ -44,16 +44,21 @@
 
       MEETINGS {
           string meetingId PK
+          string projectId SK
+          string taskId SK "nullable"
           string title
-          string description
-          string status "enum: SCHEDULED, IN_PROGRESS, COMPLETED, CANCELLED"
-          timestamp scheduledAt
-          timestamp startedAt
-          timestamp endedAt
-          string taskId FK "nullable - optional task reference"
-          array attachmentUrls
-          string createdBy FK
-          timestamp createdAt
+          meetingstatus status "enum: OPEN_TO_VOTES, SCHEDULED, IN_PROGRESS, COMPLETED"
+          timeslot timeslot
+          array meetingdatetimevotes datetimevotes
+          array meetingformatvote formatvotes
+          timestamp datetime
+          meetingformat format "enum: IN_PERSON, VIRTUAL"
+          location location "nullable"
+          string link "nullable"
+          array string attachmenturls
+          string createdby
+          array string participantids
+         
       }
 
       PARTICIPANTS {
