@@ -12,7 +12,7 @@
 - #### [Sprint 2 Standup Meeeting 2](https://github.com/Eureka-ch/eurekapp/wiki/Sprint-2-Standup-meeting-2)
 
 ## Architecture
-- #### [Database diagram](https://github.com/Eureka-ch/eurekapp/wiki/Database-diagram)
 - #### [Architecture Diagram](https://github.com/Eureka-ch/eurekapp/wiki/Architecture-diagram)
+- #### [Database diagram](https://github.com/Eureka-ch/eurekapp/wiki/Database-diagram)
 ## M1
 - #### [Figma M1](https://github.com/Eureka-ch/eurekapp/wiki/Figma-M1)
