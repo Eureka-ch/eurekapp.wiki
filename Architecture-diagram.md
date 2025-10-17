@@ -6,25 +6,25 @@ architecture-beta
     group sources[Data Sources]
     group firebase[Firebase] in sources
 
-    service profile(mdi:account-circle)[Profile] in ui
-    service tasks(mdi:checkbox-marked-circle-outline)[Tasks] in ui
-    service meetings(mdi:calendar-account)[Meetings] in ui
-    service ideas(mdi:lightbulb-on)[Ideas] in ui
-    service camera(mdi:camera)[Camera] in ui
+    service profile(server)[Profile] in ui
+    service tasks(server)[Tasks] in ui
+    service meetings(server)[Meetings] in ui
+    service ideas(server)[Ideas] in ui
+    service camera(server)[Camera] in ui
 
-    service validation(mdi:check-decagram)[Validation] in domain
-    service ailogic(mdi:brain)[AI Logic] in domain
+    service validation(server)[Validation] in domain
+    service ailogic(server)[AI Logic] in domain
 
-    service userrepo(mdi:account-box)[User Repo] in data
-    service taskrepo(mdi:clipboard-list)[Task Repo] in data
-    service meetingrepo(mdi:calendar-clock)[Meeting Repo] in data
-    service filerepo(mdi:folder-multiple-image)[File Repo] in data
-    service chatrepo(mdi:message-text)[Chat Repo] in data
+    service userrepo(database)[User Repo] in data
+    service taskrepo(database)[Task Repo] in data
+    service meetingrepo(database)[Meeting Repo] in data
+    service filerepo(disk)[File Repo] in data
+    service chatrepo(database)[Chat Repo] in data
 
-    service deepseek(mdi:robot)[DeepSeek API] in sources
-    service fireauth(logos:firebase)[Firebase Auth] in firebase
-    service firestore(logos:firebase)[Firestore] in firebase
-    service firestorage(logos:firebase)[Firebase Storage] in firebase
+    service deepseek(internet)[DeepSeek API] in sources
+    service fireauth(server)[Firebase Auth] in firebase
+    service firestore(database)[Firestore] in firebase
+    service firestorage(disk)[Firebase Storage] in firebase
 
     profile:L -- R:tasks
     tasks:L -- R:meetings
