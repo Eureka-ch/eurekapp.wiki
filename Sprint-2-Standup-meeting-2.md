@@ -19,3 +19,6 @@ Here are the task to person assigned of tasks for S3:
 - Displaying meeting -> Noa
 - Merge and refactor all the existing code in the project -> Alessandro
 - Fix CI to make it faster and remove bugs that appear on CI but not locally -> Ismail
+
+## Link to Standup minutes
+https://docs.google.com/spreadsheets/d/1Yi_miqg6QXhK3pu8wqR0syjBZ_LTa0FmUHB5Pm6-45Y/edit?gid=332351921#gid=332351921
