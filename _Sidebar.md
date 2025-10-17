@@ -7,7 +7,7 @@
 ## Meeting notes
 - #### [Sprint 1 preparation](https://github.com/Eureka-ch/eurekapp/wiki/Sprint-1-preparation-meeting-notes)
 - #### [Sprint 1 Standup Meeting 1](https://github.com/Eureka-ch/eurekapp/wiki/Standup-Meeting-1-%E2%80%90-Sprint-1)
-- #### [Sprint 2 Standup Meeting 1](https://github.com/Eureka-ch/eurekapp/wiki/Standup-Meeting-1-%E2%80%90-Sprint-2)
+- #### [Sprint 2 Standup Meeting 1](https://github.com/Eureka-ch/eurekapp/wiki/Sprint-2-Standup-Meeting-1)
 
 ## Architecture
 - #### [Database diagram](https://github.com/Eureka-ch/eurekapp/wiki/Database-diagram)
