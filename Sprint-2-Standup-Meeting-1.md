@@ -17,3 +17,6 @@ Several members of the team asked for more issues, so we decided to create :
 ## Next steps
 
 We identify during the meeting that we first needed the PR [#106](https://github.com/Eureka-ch/eurekapp/pull/106) to be merged in order to start working for S2 and also that we needed to add missing Figma designs to the Figma (issue [#116](https://github.com/Eureka-ch/eurekapp/issues/116)). So we agreed that this two tasks should be completed for the evening. We also agreed that the issue [#91](https://github.com/Eureka-ch/eurekapp/issues/91) should be completed for Wednesday in order to have time to do issue [#91](https://github.com/Eureka-ch/eurekapp/issues/91) before Friday.
+
+## Link to standup minutes
+https://docs.google.com/spreadsheets/d/1Yi_miqg6QXhK3pu8wqR0syjBZ_LTa0FmUHB5Pm6-45Y/edit?gid=176655811#gid=176655811
