@@ -5,7 +5,7 @@
 - #### [PR review time](https://github.com/Eureka-ch/eurekapp/wiki/PR-review-time)
 
 ## Meeting notes
-- #### [Sprint 1 preparation](https://github.com/Eureka-ch/eurekapp/wiki/Sprint-1-preparation-meeting-notes)
+- #### [Sprint 1 preparation](https://github.com/Eureka-ch/eurekapp/wiki/Spring-1-Preparation)
 - #### [Sprint 1 Standup Meeting 1](https://github.com/Eureka-ch/eurekapp/wiki/Sprint-1-Standup-Meeting-1)
 - #### [Sprint 2 Standup Meeting 1](https://github.com/Eureka-ch/eurekapp/wiki/Sprint-2-Standup-Meeting-1)
 - #### [Sprint 2 Standup Meeeting 2](https://github.com/Eureka-ch/eurekapp/wiki/Sprint-2-Standup-meeting-2)
