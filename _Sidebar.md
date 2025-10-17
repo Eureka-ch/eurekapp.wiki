@@ -16,3 +16,4 @@
 - #### [Database diagram](https://github.com/Eureka-ch/eurekapp/wiki/Database-diagram)
 ## M1
 - #### [Figma M1](https://github.com/Eureka-ch/eurekapp/wiki/Figma-M1)
+- #### [APK](https://github.com/Eureka-ch/eurekapp/wiki/APK)
