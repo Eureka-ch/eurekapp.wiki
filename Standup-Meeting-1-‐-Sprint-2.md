@@ -1,4 +1,0 @@
-In this meeting we tried to be as rigorous as possible to respect the conventions of a standup meeting. Each of us was allowed 2 minutes to explain what they did and assess the level of progress of their tasks. 
-
-1. Alessandro, Ilias and Noa discussed about the logic of the invitation behind a project. In particular the database architecture changes that will be needed as well as the UI/UX. They concluded that a new table should be made named OTP table with each row having a one time password (probably a 6 digit number), time to live as well as a project id. The project invitation will be put into the table and then transmitted by the user to the interested person. The person will insert this OTP into the app and be accepted into the project. 
-2. Paolo informed the team that the sonar problem was solved and that we achieved more than 80% coverage.
