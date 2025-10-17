@@ -13,6 +13,6 @@
 
 ## Architecture
 - #### [Database diagram](https://github.com/Eureka-ch/eurekapp/wiki/Database-diagram)
-
+- #### [Architecture Diagram](https://github.com/Eureka-ch/eurekapp/wiki/Architecture-diagram)
 ## M1
 - #### [Figma M1](https://github.com/Eureka-ch/eurekapp/wiki/Figma-M1)
