@@ -33,3 +33,6 @@ We also discussed how to handle **databases**, **documents**, and **scalability*
 
 Our next goal is to finalize the **new project plan** after the Moodle news.  
 We’ll define the app’s new main features, and make sure **data privacy** stays a priority.  
+
+## Link to standup minutes
+https://docs.google.com/spreadsheets/d/1Yi_miqg6QXhK3pu8wqR0syjBZ_LTa0FmUHB5Pm6-45Y/edit?gid=137158515#gid=137158515
