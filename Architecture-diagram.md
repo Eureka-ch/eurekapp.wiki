@@ -1,9 +1,10 @@
 ```mermaid
 architecture-beta
-    group ui(cloud)[UI Layer]
-    group domain(server)[Domain Layer]
-    group data(database)[Data Layer]
-    group sources(cloud)[Data Sources]
+    group ui[UI Layer]
+    group domain[Domain Layer]
+    group data[Data Layer]
+    group sources[Data Sources]
+    group firebase[Firebase] in sources
 
     service profile(server)[Profile] in ui
     service tasks(server)[Tasks] in ui
@@ -17,42 +18,26 @@ architecture-beta
     service userrepo(database)[User Repo] in data
     service taskrepo(database)[Task Repo] in data
     service meetingrepo(database)[Meeting Repo] in data
-    service filerepo(disk)[File Repo] in data
+    service filerepo(database)[File Repo] in data
     service chatrepo(database)[Chat Repo] in data
 
-    service fireauth(server)[Firebase Auth] in sources
-    service firestore(database)[Firestore] in sources
-    service firestorage(disk)[Firebase Storage] in sources
+    service fireauth(server)[Firebase Auth] in firebase
+    service firestore(database)[Firestore] in firebase
+    service firestorage(disk)[Firebase Storage] in firebase
     service deepseek(internet)[DeepSeek API] in sources
 
-    profile:L -- R:tasks
-    tasks:L -- R:meetings
-    meetings:L -- R:ideas
-    ideas:L -- R:camera
-
-    validation:L -- R:ailogic
-
-    userrepo:L -- R:taskrepo
-    taskrepo:L -- R:meetingrepo
-    meetingrepo:L -- R:filerepo
-    filerepo:L -- R:chatrepo
-
-    fireauth:L -- R:firestore
-    firestore:L -- R:firestorage
-    firestorage:L -- R:deepseek
-
-    profile:B -- T:userrepo
     tasks:B -- T:taskrepo
     meetings:B -- T:meetingrepo
     ideas:B -- T:chatrepo
     camera:B -- T:filerepo
+    profile:B -- T:userrepo
 
     validation:B -- T:taskrepo
     ailogic:B -- T:chatrepo
 
-    userrepo:B -- T:fireauth
-    taskrepo:B -- T:firestore
-    meetingrepo:B -- T:firestore
-    filerepo:B -- T:firestorage
+    userrepo{data}:B -- T:fireauth{firebase}
+    taskrepo{data}:B -- T:firestore{firebase}
+    meetingrepo{data}:B -- T:firestore{firebase}
+    filerepo{data}:B -- T:firestorage{firebase}
     chatrepo:B -- T:deepseek
 ```
