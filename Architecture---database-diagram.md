@@ -1,63 +1,82 @@
 # Architecture diagram
 ```mermaid
 architecture-beta
-    group ui[UI Layer]
-    group domain[Domain Layer]
-    group data[Data Layer]
-    group sources[Data Sources]
-    group firebase[Firebase] in sources
+      group ui[UI Layer]
+      group domain[Domain Layer]
+      group data[Data Layer]
+      group sources[Data Sources]
+      group firebase[Firebase] in sources
 
-    service profile(server)[Profile] in ui
-    service tasks(server)[Tasks] in ui
-    service meetings(server)[Meetings] in ui
-    service ideas(server)[Ideas] in ui
-    service camera(server)[Camera] in ui
+      service auth(server)[Authentication] in ui
+      service profile(server)[Profile] in ui
+      service projects(server)[Projects] in ui
+      service tasks(server)[Tasks] in ui
+      service meetings(server)[Meetings] in ui
+      service ideas(server)[Ideas] in ui
+      service camera(server)[Camera] in ui
 
-    service validation(server)[Validation] in domain
-    service ailogic(server)[AI Logic] in domain
+      service viewmodels(server)[ViewModels] in domain
+      service usecases(server)[Use Cases] in domain
 
-    service userrepo(database)[User Repo] in data
-    service taskrepo(database)[Task Repo] in data
-    service meetingrepo(database)[Meeting Repo] in data
-    service filerepo(disk)[File Repo] in data
-    service chatrepo(database)[Chat Repo] in data
+      service userrepo(database)[User Repo] in data
+      service projectrepo(database)[Project Repo] in data
+      service taskrepo(database)[Task Repo] in data
+      service meetingrepo(database)[Meeting Repo] in data
+      service chatrepo(database)[Chat Repo] in data
+      service filerepo(disk)[File Repo] in data
+      service inviterepo(database)[Invitation Repo] in data
+      service templaterepo(database)[Template Repo] in data
+      service speechrepo(server)[STTT Repo] in data
 
-    service deepseek(internet)[DeepSeek API] in sources
-    service fireauth(server)[Firebase Auth] in firebase
-    service firestore(database)[Firestore] in firebase
-    service firestorage(disk)[Firebase Storage] in firebase
+      service fireauth(server)[Firebase Auth] in firebase
+      service firestore(database)[Firestore] in firebase
+      service firestorage(disk)[Firebase Storage] in firebase
+      service cloudfunctions(server)[Cloud Functions] in firebase
+      service deepseek(internet)[DeepSeek API] in sources
 
-    profile:L -- R:tasks
-    tasks:L -- R:meetings
-    meetings:L -- R:ideas
-    ideas:L -- R:camera
+      auth:L -- R:profile
+      profile:L -- R:projects
+      projects:L -- R:tasks
+      tasks:L -- R:meetings
+      meetings:L -- R:ideas
+      ideas:L -- R:camera
 
-    validation:L -- R:ailogic
+      viewmodels:L -- R:usecases
 
-    userrepo:L -- R:taskrepo
-    taskrepo:L -- R:meetingrepo
-    meetingrepo:L -- R:filerepo
-    filerepo:L -- R:chatrepo
+      userrepo:L -- R:projectrepo
+      projectrepo:L -- R:taskrepo
+      taskrepo:L -- R:templaterepo
+      templaterepo:L -- R:meetingrepo
+      meetingrepo:L -- R:chatrepo
+      chatrepo:L -- R:filerepo
+      filerepo:L -- R:inviterepo
+      inviterepo:L -- R:speechrepo
 
-    deepseek:L -- R:fireauth
-    fireauth:L -- R:firestore
-    firestore:L -- R:firestorage
+      fireauth:L -- R:firestore
+      firestore:L -- R:firestorage
+      firestorage:L -- R:cloudfunctions
 
-    profile:B -- T:userrepo
-    camera:B -- T:filerepo
-    meetings:B -- T:meetingrepo
+      auth:B -- T:userrepo
+      profile:B -- T:userrepo
+      projects:B -- T:projectrepo
+      tasks:B -- T:viewmodels
+      meetings:B -- T:meetingrepo
+      ideas:B -- T:usecases
+      camera:B -- T:filerepo
 
-    tasks:B -- T:validation
-    ideas:B -- T:ailogic
+      viewmodels:B -- T:taskrepo
+      viewmodels:B -- T:templaterepo
+      usecases:B -- T:chatrepo
 
-    validation:B -- T:taskrepo
-    ailogic:B -- T:chatrepo
-
-    userrepo:B -- T:fireauth
-    taskrepo:B -- T:firestore
-    meetingrepo:B -- T:firestore
-    filerepo:B -- T:firestorage
-    chatrepo:B -- T:deepseek
+      userrepo:B -- T:fireauth
+      projectrepo:B -- T:firestore
+      taskrepo:B -- T:firestore
+      templaterepo:B -- T:firestore
+      meetingrepo:B -- T:firestore
+      chatrepo:B -- T:deepseek
+      filerepo:B -- T:firestorage
+      inviterepo:B -- T:firestore
+      speechrepo:B -- T:cloudfunctions
 ```
 # Database diagram
 
