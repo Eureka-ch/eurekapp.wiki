@@ -84,147 +84,184 @@ architecture-beta
 
 
 ```mermaid
- erDiagram
-      USERS {
-          string uid PK
-          string displayName
-          string email
-          string photoUrl
-          timestamp lastActive
-      }
+  erDiagram
+        USERS {
+            string uid PK
+            string displayName
+            string email
+            string photoUrl
+            timestamp lastActive
+        }
 
-      PROJECTS {
-          string projectId PK
-          string name
-          string description
-          string status "enum: OPEN, CLOSED, ARCHIVED"
-          string createdBy FK
-          array memberIds "list of user IDs"
-          timestamp createdAt
-      }
+        PROJECTS {
+            string projectId PK
+            string name
+            string description
+            projectstatus status "enum: OPEN, IN_PROGRESS, COMPLETED, ARCHIVED"
+            string createdBy FK
+            array memberIds "list of user IDs"
+        }
 
-      MEMBERS {
-          string userId PK,FK
-          string role "enum: OWNER, ADMIN, MEMBER"
-      }
+        MEMBERS {
+            string userId PK,FK
+            projectrole role "enum: OWNER, ADMIN, MEMBER"
+        }
 
-      CHAT_CHANNELS {
-          string channelId PK
-          string name
-          string description
-          string createdBy FK
-          timestamp createdAt
-      }
+        CHAT_CHANNELS {
+            string channelID PK
+            string projectId FK
+            string name
+            string createdBy FK
+        }
 
-      MESSAGES {
-          string messageId PK
-          string text
-          string senderId FK
-          timestamp createdAt
-          array references "array of document references"
-      }
+        MESSAGES {
+            string messageID PK
+            string text
+            string senderId FK
+            timestamp createdAt
+            array references "array of entity IDs"
+        }
 
-      MEETINGS {
-          string meetingId PK
-          string projectId SK
-          string taskId SK "nullable"
-          string title
-          meetingstatus status "enum: OPEN_TO_VOTES, SCHEDULED, IN_PROGRESS, COMPLETED"
-          timeslot timeslot
-          array meetingdatetimevotes datetimevotes
-          array meetingformatvote formatvotes
-          timestamp datetime
-          meetingformat format "enum: IN_PERSON, VIRTUAL"
-          location location "nullable"
-          string link "nullable"
-          array string attachmenturls
-          string createdby
-          array string participantids
-         
-      }
+        MEETINGS {
+            string meetingID PK
+            string projectId FK
+            string taskId FK "nullable"
+            string title
+            meetingstatus status "enum: OPEN_TO_VOTES, SCHEDULED, IN_PROGRESS, COMPLETED"
+            int duration "in minutes"
+            array meetingProposals "list of MeetingProposal objects"
+            timestamp datetime "nullable"
+            meetingformat format "enum: IN_PERSON, VIRTUAL, nullable"
+            location location "nullable"
+            string link "nullable"
+            array attachmentUrls
+            string audioUrl "nullable"
+            string transcriptId FK "nullable"
+            string createdBy FK
+            array participantIds
+        }
 
-      PARTICIPANTS {
-          string userId PK,FK
-          string role "enum: HOST, PARTICIPANT"
-      }
+        PARTICIPANTS {
+            string userId PK,FK
+            meetingrole role "enum: HOST, PARTICIPANT"
+        }
 
-      TASK_TEMPLATES {
-          string templateId PK
-          string title
-          string description
-          map definedFields "custom field definitions"
-          string createdBy FK
-          timestamp createdAt
-      }
+        TASK_TEMPLATES {
+            string templateID PK
+            string projectId FK
+            string title
+            string description
+            tasktemplateschema definedFields "custom field schema"
+            string createdBy FK
+        }
 
-      TASKS {
-          string taskId PK
-          string templateId FK "nullable"
-          string title
-          string description
-          string status "enum: TODO, IN_PROGRESS, DONE, CANCELLED"
-          array assignedUserIds
-          timestamp dueDate
-          map customFields "values for template fields"
-          string createdBy FK
-          timestamp createdAt
-      }
+        TASKS {
+            string taskID PK
+            string templateId FK "nullable"
+            string projectId FK
+            string title
+            string description
+            taskstatus status "enum: TODO, IN_PROGRESS, COMPLETED, CANCELLED"
+            array assignedUserIds
+            timestamp dueDate "nullable"
+            timestamp reminderTime "nullable"
+            array attachmentUrls
+            taskcustomdata customData "template field values"
+            string createdBy FK
+            array dependingOnTasks "task IDs this depends on"
+        }
 
-      USERS ||--o{ PROJECTS : "creates"
-      USERS ||--o{ CHAT_CHANNELS : "creates"
-      USERS ||--o{ MESSAGES : "sends"
-      USERS ||--o{ TASK_TEMPLATES : "creates"
-      USERS ||--o{ TASKS : "creates"
-      USERS ||--o{ MEETINGS : "creates"
+        INVITATIONS {
+            string token PK
+            string projectId FK
+            boolean isUsed
+            string usedBy FK "nullable"
+            timestamp usedAt "nullable"
+        }
 
-      PROJECTS ||--|{ MEMBERS : "has (subcollection)"
-      USERS ||--o{ MEMBERS : "is member via"
+        TRANSCRIPTIONS {
+            string transcriptionId PK
+            string meetingId FK
+            string projectId FK
+            string audioDownloadUrl
+            string transcriptionText
+            transcriptionstatus status "enum: PENDING, PROCESSING, COMPLETED, FAILED"
+            string errorMessage "nullable"
+            timestamp createdAt
+            string createdBy FK
+        }
 
-      PROJECTS ||--|{ CHAT_CHANNELS : "has (subcollection)"
-      CHAT_CHANNELS ||--|{ MESSAGES : "has (subcollection)"
+        USERS ||--o{ PROJECTS : "creates"
+        USERS ||--o{ CHAT_CHANNELS : "creates"
+        USERS ||--o{ MESSAGES : "sends"
+        USERS ||--o{ TASK_TEMPLATES : "creates"
+        USERS ||--o{ TASKS : "creates"
+        USERS ||--o{ MEETINGS : "creates"
+        USERS ||--o{ TRANSCRIPTIONS : "creates"
 
-      PROJECTS ||--|{ MEETINGS : "has (subcollection)"
-      MEETINGS ||--|{ PARTICIPANTS : "has (subcollection)"
-      USERS ||--o{ PARTICIPANTS : "participates via"
+        PROJECTS ||--|{ MEMBERS : "has (subcollection)"
+        USERS ||--o{ MEMBERS : "is member via"
 
-      PROJECTS ||--|{ TASK_TEMPLATES : "has (subcollection)"
-      PROJECTS ||--|{ TASKS : "has (subcollection)"
+        PROJECTS ||--|{ CHAT_CHANNELS : "has (subcollection)"
+        CHAT_CHANNELS ||--|{ MESSAGES : "has (subcollection)"
 
-      TASK_TEMPLATES ||--o{ TASKS : "is template for"
-      MEETINGS }o--o| TASKS : "can reference (taskId)"
-      MESSAGES }o--o{ TASKS : "can reference (references array)"
-      USERS }o--o{ TASKS : "assigned to (assignedUserIds array)"
+        PROJECTS ||--|{ MEETINGS : "has (subcollection)"
+        MEETINGS ||--|{ PARTICIPANTS : "has (subcollection)"
+        MEETINGS ||--o{ TRANSCRIPTIONS : "has (subcollection)"
+        USERS ||--o{ PARTICIPANTS : "participates via"
+
+        PROJECTS ||--|{ TASK_TEMPLATES : "has (subcollection)"
+        PROJECTS ||--|{ TASKS : "has (subcollection)"
+
+        TASK_TEMPLATES ||--o{ TASKS : "is template for"
+        MEETINGS }o--o| TASKS : "can reference (taskId)"
+        MESSAGES }o--o{ TASKS : "can reference via references array"
+        USERS }o--o{ TASKS : "assigned to (assignedUserIds)"
+        TASKS }o--o{ TASKS : "depends on (dependingOnTasks)"
+
+        INVITATIONS }o--|| PROJECTS : "invites to"
+        INVITATIONS }o--o| USERS : "used by"
 ```
 
 ## 2. Firebase Storage Structure
 
 ```mermaid
 graph TB
-      ROOT[Firebase Storage Root]
+        ROOT[Firebase Storage Root]
 
-      ROOT --> USERS_DIR[users/]
-      ROOT --> PROJECTS_DIR[projects/]
+        ROOT --> PROFILE_PHOTOS[profilePhotos/]
+        ROOT --> USERS_DIR[users/]
+        ROOT --> PROJECTS_DIR[projects/]
 
-      USERS_DIR --> USER_ID["userId/"]
-      USER_ID --> USER_FILES["filename<br/>Personal files<br/>e.g., profile photos, documents"]
+        PROFILE_PHOTOS --> PROFILE_FILE["userId.ext<br/>Profile photos<br/>Public read, owner write only"]
 
-      PROJECTS_DIR --> PROJECT_ID["projectId/"]
+        USERS_DIR --> USER_ID["userId/"]
+        USER_ID --> USER_FILES["filename<br/>Personal files<br/>e.g., documents"]
 
-      PROJECT_ID --> PROJECT_FILES["filename<br/>Project-level files<br/>e.g., project documentation"]
-      PROJECT_ID --> TASKS_DIR[tasks/]
-      PROJECT_ID --> MEETINGS_DIR[meetings/]
+        PROJECTS_DIR --> PROJECT_ID["projectId/"]
 
-      TASKS_DIR --> TASK_ID["taskId/"]
-      TASK_ID --> TASK_FILES["filename<br/>Task attachments<br/>e.g., requirements, designs"]
+        PROJECT_ID --> PROJECT_FILES["filename<br/>Project-level files<br/>e.g., project documentation"]
+        PROJECT_ID --> TASKS_DIR[tasks/]
+        PROJECT_ID --> MEETINGS_DIR[meetings/]
 
-      MEETINGS_DIR --> MEETING_ID["meetingId/"]
-      MEETING_ID --> MEETING_FILES["filename<br/>Meeting attachments<br/>e.g., slides, recordings"]
+        TASKS_DIR --> TASK_ID["taskId/"]
+        TASK_ID --> TASK_ATTACHMENTS_DIR[attachments/]
+        TASK_ATTACHMENTS_DIR --> TASK_FILES["filename<br/>Task attachments<br/>e.g., requirements, designs"]
 
-      style ROOT fill:#e1f5ff
-      style USERS_DIR fill:#fff4e6
-      style PROJECTS_DIR fill:#fff4e6
-      style USER_FILES fill:#d4edda
-      style PROJECT_FILES fill:#d4edda
-      style TASK_FILES fill:#d4edda
-      style MEETING_FILES fill:#d4edda
+        MEETINGS_DIR --> MEETING_ID["meetingId/"]
+        MEETING_ID --> MEETING_ATTACHMENTS_DIR[attachments/]
+        MEETING_ID --> MEETING_TRANSCRIPTIONS_DIR[transcriptions/]
+        MEETING_ATTACHMENTS_DIR --> MEETING_ATTACH_FILES["filename<br/>Meeting attachments<br/>e.g., slides, notes"]
+        MEETING_TRANSCRIPTIONS_DIR --> MEETING_TRANS_FILES["filename<br/>Audio transcriptions<br/>e.g., recording.mp3"]
+
+        style ROOT fill:#e1f5ff
+        style PROFILE_PHOTOS fill:#fff4e6
+        style USERS_DIR fill:#fff4e6
+        style PROJECTS_DIR fill:#fff4e6
+        style PROFILE_FILE fill:#d4edda
+        style USER_FILES fill:#d4edda
+        style PROJECT_FILES fill:#d4edda
+        style TASK_FILES fill:#d4edda
+        style MEETING_ATTACH_FILES fill:#d4edda
+        style MEETING_TRANS_FILES fill:#d4edda
 ```
