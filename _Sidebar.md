@@ -25,6 +25,6 @@
 
 - ### [Figma M3 (link)](https://www.figma.com/design/bKRZnuU5m3tkV8UKezHdAy/Eureka-figma?version-id=2298681799887129991&node-id=2417-2&p=f&t=FkeTMlkmjqsiJorP-0)
 
-- ### [APK](https://github.com/Eureka-ch/eurekapp/actions/runs/20327049868)
+- ### [APK](https://github.com/Eureka-ch/eurekapp/actions/runs/20328826644)
 
 
